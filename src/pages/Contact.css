@@ -1,0 +1,130 @@
+/* ==========================================================================
+   Contact Page Styles
+   Used in: src/pages/Contact.jsx
+   ========================================================================== */
+
+.contact {
+  background: white;
+  color: #1c1d1d;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+
+/* Definition List for Office & Social Details */
+.dl {
+  margin: 0;
+  border-top: 2px solid #1c1d1d;
+}
+
+.dl>div {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(28, 29, 29, 0.35);
+}
+
+.dl dt {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding-top: 4px;
+}
+
+.dl dd {
+  margin: 0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.copy-btn {
+  margin-left: 8px;
+  border: 1px solid #1c1d1d;
+  background: transparent;
+  color: #1c1d1d;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  background: #1c1d1d;
+  color: #fff;
+}
+
+/* Form Styles */
+form {
+  background: var(--bg);
+  color: var(--fg);
+  padding: 32px;
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 600;
+  display: grid;
+  gap: 6px;
+}
+
+input,
+textarea {
+  font: 400 16px var(--font);
+  color: var(--fg);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 12px;
+  width: 100%;
+}
+
+textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+/* Status Notifications */
+.ok {
+  background: var(--bg);
+  border-left: 6px solid var(--orange);
+  padding: 16px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.ok.err {
+  border-left-color: var(--red);
+}
+
+.ok small {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+@media (max-width: 860px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .dl>div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  form {
+    padding: 24px;
+  }
+}

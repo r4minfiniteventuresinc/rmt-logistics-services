@@ -1,0 +1,315 @@
+/* ==========================================================================
+   About Us Page Styles
+   Used in: src/pages/About.jsx
+   ========================================================================== */
+
+/* ---------- About Us Hero with Background ---------- */
+.about-hero,
+.about-page .page-hero {
+  position: relative;
+  background-color: #1a1d1d;
+  background-image: 
+    linear-gradient(90deg, rgba(14, 16, 16, 0.84) 0%, rgba(14, 16, 16, 0.68) 40%, rgba(14, 16, 16, 0.25) 70%, transparent 85%),
+    linear-gradient(180deg, rgba(14, 16, 16, 0.25) 0%, transparent 40%, rgba(14, 16, 16, 0.40) 100%),
+    url('https://res.cloudinary.com/uoueul6i/image/upload/v1793777764/R4MWebDesign-image38-s6ov3.png');
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  padding-block: 88px 104px;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.about-hero h1,
+.about-page .page-hero h1 {
+  color: #ffffff;
+  max-width: 20ch;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+}
+
+.about-hero .eyebrow,
+.about-page .page-hero .eyebrow {
+  color: var(--orange);
+}
+
+.about-hero .page-hero-sub,
+.about-page .page-hero .page-hero-sub {
+  color: #dcdedb;
+  max-width: 54ch;
+  line-height: 1.65;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+}
+
+@media (max-width: 860px) {
+  .about-hero,
+  .about-page .page-hero {
+    padding-block: 64px 72px;
+    background-position: 75% bottom;
+    background-image: 
+      linear-gradient(180deg, rgba(14, 16, 16, 0.85) 0%, rgba(14, 16, 16, 0.72) 60%, rgba(14, 16, 16, 0.50) 100%),
+      url('https://res.cloudinary.com/uoueul6i/image/upload/v1793777764/R4MWebDesign-image38-s6ov3.png');
+  }
+}
+
+/* ---------- Who We Are 2-Column (Left Media, Right Content) ---------- */
+.about-who-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.about-who-media {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.about-who-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 911 / 1024;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.about-who-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.about-who-content .sec-head {
+  max-width: none;
+}
+
+.about-who-content .sec-head h2 {
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  line-height: 1.15;
+}
+
+.about-who-content .copy {
+  display: grid;
+  gap: 16px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+@media (max-width: 900px) {
+  .about-who-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .about-who-img {
+    max-height: 520px;
+  }
+}
+
+/* ---------- About Us Waybill Stats ---------- */
+.about-waybill-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr) minmax(0, 0.85fr) minmax(0, 1.4fr);
+}
+
+.about-waybill-grid .wb-v-nowrap {
+  white-space: nowrap;
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+}
+
+@media (max-width: 860px) {
+  .about-waybill-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about-waybill-grid .wb-v-nowrap {
+    white-space: normal;
+    font-size: 1.35rem;
+  }
+}
+
+/* ---------- Vision and Mission Cards ---------- */
+.vm {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.vm > div {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  padding: 32px;
+  min-width: 0;
+}
+
+.vm h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+.vm .big {
+  margin-top: 12px;
+  font-weight: 700;
+  font-size: 1.4rem;
+  line-height: 1.25;
+  color: var(--fg);
+}
+
+.vm p:not(.big) {
+  margin-top: 12px;
+  color: var(--muted);
+}
+
+/* ---------- Core Values Grid ---------- */
+.values {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.value-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.value-media {
+  position: relative;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+}
+
+.value-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2770 / 1144;
+  object-fit: cover;
+  display: block;
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.value-card:hover .value-img {
+  transform: scale(1.03);
+}
+
+.value-bar {
+  width: 100%;
+  height: 5px;
+  margin-top: 18px;
+  margin-bottom: 16px;
+  border-radius: 999px;
+}
+
+.value-bar.bar-orange {
+  background: var(--orange);
+}
+
+.value-bar.bar-red {
+  background: var(--red);
+}
+
+.value-bar.bar-brown {
+  background: var(--brown);
+}
+
+.value-card h3 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--fg);
+  line-height: 1.2;
+}
+
+.value-card p {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+@media (max-width: 860px) {
+  .vm,
+  .values {
+    grid-template-columns: 1fr;
+  }
+
+  .values {
+    gap: 36px;
+  }
+}
+
+/* ---------- What We Do 2-Column (Left Content, Right Media) ---------- */
+.about-what-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 56px;
+  align-items: stretch;
+}
+
+.about-what-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.about-what-content .sec-head {
+  max-width: none;
+}
+
+.about-what-content .sec-head h2 {
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  line-height: 1.15;
+}
+
+.about-what-content .sec-head p:not(.eyebrow) {
+  margin-top: 20px;
+  max-width: 560px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.about-what-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.about-what-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .about-what-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .about-what-media {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+
