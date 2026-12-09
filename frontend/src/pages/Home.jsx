@@ -203,18 +203,18 @@ export default function Home() {
             </div>
             <div className="client-card">
               <div className="client-info">
-                <h3 className="client-name">Lazada</h3>
+                <h3 className="client-name">Others</h3>
                 <p className="client-status">Logistics operations supported</p>
               </div>
               <svg className="client-swoosh" viewBox="0 0 220 100" preserveAspectRatio="none" aria-hidden="true">
                 <defs>
-                  <linearGradient id="lazada-gradient" x1="0%" y1="80%" x2="100%" y2="20%">
-                    <stop offset="0%" stopColor="#ff4d5a" />
-                    <stop offset="60%" stopColor="#e51f2e" />
-                    <stop offset="100%" stopColor="#b71424" />
+                  <linearGradient id="others-gradient" x1="0%" y1="80%" x2="100%" y2="20%">
+                    <stop offset="0%" stopColor="#d6453f" />
+                    <stop offset="60%" stopColor="#b42d30" />
+                    <stop offset="100%" stopColor="#8f2226" />
                   </linearGradient>
                 </defs>
-                <path d="M 0 100 C 80 100, 140 85, 220 52 L 220 100 Z" fill="url(#lazada-gradient)" />
+                <path d="M 0 100 C 80 100, 140 85, 220 52 L 220 100 Z" fill="url(#others-gradient)" />
               </svg>
             </div>
           </div>
