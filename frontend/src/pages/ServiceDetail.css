@@ -1,0 +1,85 @@
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.detail-lead {
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--fg);
+  font-weight: 500;
+}
+
+.included {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 6px solid var(--orange);
+  padding: 28px;
+}
+
+.included h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.included ul {
+  margin-top: 16px;
+  display: grid;
+  gap: 14px;
+}
+
+.included li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 15px;
+}
+
+.included li .cube-icon {
+  flex: none;
+  margin-top: 3px;
+}
+
+.mini-h {
+  font-weight: 700;
+  font-size: 1.5rem;
+  margin-bottom: 24px;
+}
+
+.svc-grid.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 0;
+}
+
+@media (max-width: 860px) {
+  .detail {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .svc-grid.three {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Long service titles: keep the hero title on one line ---------- */
+.page-hero.service-hero-recruitment-and-deployment h1,
+.page-hero.service-hero-scalable-workforce-solutions h1 {
+  max-width: none;
+}
+
+/* On phones these titles are too long for one line at a readable size, so they may wrap there.
+   The divisor is about the title's width in em, so the text shrinks just enough to fit narrower screens. */
+@media (min-width: 600px) {
+  .page-hero.service-hero-recruitment-and-deployment h1,
+  .page-hero.service-hero-scalable-workforce-solutions h1 {
+    white-space: nowrap;
+  }
+  .page-hero.service-hero-recruitment-and-deployment h1 {
+    font-size: min(clamp(2.1rem, 5vw, 3.6rem), calc((100vw - 64px) / 15));
+  }
+  .page-hero.service-hero-scalable-workforce-solutions h1 {
+    font-size: min(clamp(2.1rem, 5vw, 3.6rem), calc((100vw - 64px) / 17.5));
+  }
+}
