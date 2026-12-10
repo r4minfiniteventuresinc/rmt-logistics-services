@@ -3,6 +3,7 @@ import { Router } from 'express'
 import { Message } from '../models/index.js'
 import { text } from '../lib/validate.js'
 import { rateLimit } from '../middleware/rateLimit.js'
+import { notifyContactMessage } from '../lib/mail.js'
 
 const router = Router()
 
@@ -16,6 +17,7 @@ router.post(
       message: text(req.body, 'message', { max: 5000 }),
     })
     res.status(201).json({ ok: true, id: doc.id })
+    notifyContactMessage(doc) // after replying, so a slow email never delays the visitor
   }
 )
 

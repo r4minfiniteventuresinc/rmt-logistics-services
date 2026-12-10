@@ -52,6 +52,9 @@ To add a new feature: a model in `models/`, a route file in `routes/` (or `route
 | `PORT` | Port to listen on (default 4000) |
 | `JWT_SECRET` | Long random secret that signs admin login sessions (12 hours). Changing it logs everyone out. |
 | `CORS_ORIGIN` | Frontend address(es) allowed to call the API, comma-separated |
+| `RESEND_API_KEY` | Optional. Resend key; when set, each Contact form message is also emailed to `MAIL_TO` |
+| `MAIL_FROM` | Sender, default `RMT Website <onboarding@resend.dev>`. Use an address on a domain verified in Resend |
+| `MAIL_TO` | Inbox(es) for Contact alerts, comma-separated. No emails are sent if this is empty |
 | `MONGODB_URI` | Atlas connection string (Atlas: Connect > Drivers) |
 | `MONGODB_DB` | Database name inside the cluster (default `rmt`) |
 

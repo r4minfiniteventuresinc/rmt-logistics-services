@@ -24,4 +24,14 @@ export const config = {
   // Philippines has no daylight saving, so a fixed offset is exact.
   timezone: 'Asia/Manila',
   utcOffsetHours: 8,
+  // Email alerts for Contact form messages (Resend). Without a key, messages are only saved.
+  resendApiKey: process.env.RESEND_API_KEY || '',
+  // Until a domain is verified in Resend, only onboarding@resend.dev works as the sender,
+  // and it can only deliver to the Resend account's own email.
+  mailFrom: process.env.MAIL_FROM || 'RMT Website <onboarding@resend.dev>',
+  // Comma-separated list of inboxes that get the alerts. Empty means no emails are sent.
+  mailTo: (process.env.MAIL_TO || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean),
 }
