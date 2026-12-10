@@ -79,7 +79,7 @@ export function contactMessageEmail({ senderType, senderLabel, name, contact, me
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;">
 
     <tr><td style="background:${C.fg};padding:24px 32px;border-radius:6px 6px 0 0;">
-      <a href="${escape(site)}"><img src="${escape(site)}/rmt-logo-white.png" width="120" alt="RMT Logistics Services" style="display:block;border:0;width:120px;height:auto;"></a>
+      <a href="${escape(site)}"><img src="${escape(site)}/email-logo.png" width="150" alt="RMT Logistics Services" style="display:block;border:0;width:150px;height:auto;"></a>
     </td></tr>
     <tr><td style="height:4px;line-height:4px;font-size:0;background:${C.orange};">&nbsp;</td></tr>
 
