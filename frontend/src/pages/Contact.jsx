@@ -5,7 +5,7 @@ import heroImage from '../assets/hero-contact.jpg'
 import './Contact.css'
 
 // To send real messages, set VITE_API_URL in your hosting settings (for example the Render backend URL).
-// The form posts JSON to `${VITE_API_URL}/api/contact` with { name, contact, message }.
+// The form posts JSON to `${VITE_API_URL}/api/contact` with { senderType, name, contact, message }.
 const API_URL = typeof import.meta !== 'undefined' ? import.meta.env?.VITE_API_URL : undefined
 
 function CopyValue({ value }) {
@@ -27,8 +27,14 @@ function CopyValue({ value }) {
   )
 }
 
+const SENDER_TYPES = [
+  { value: 'employer', label: 'Employer' },
+  { value: 'job-seeker', label: 'Job seeker' },
+]
+const EMPTY_FORM = { senderType: '', name: '', contact: '', message: '' }
+
 export default function Contact() {
-  const [form, setForm] = useState({ name: '', contact: '', message: '' })
+  const [form, setForm] = useState(EMPTY_FORM)
   const [status, setStatus] = useState('idle') // idle | sending | sent | preview | error
 
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
@@ -48,7 +54,7 @@ export default function Contact() {
       })
       if (!res.ok) throw new Error('Request failed')
       setStatus('sent')
-      setForm({ name: '', contact: '', message: '' })
+      setForm(EMPTY_FORM)
     } catch {
       setStatus('error')
     }
@@ -82,6 +88,24 @@ export default function Contact() {
           </dl>
 
           <form onSubmit={onSubmit}>
+            <fieldset className="sender-type">
+              <legend>I am contacting as</legend>
+              <div className="sender-options">
+                {SENDER_TYPES.map((t) => (
+                  <label key={t.value}>
+                    <input
+                      type="radio"
+                      name="senderType"
+                      value={t.value}
+                      required
+                      checked={form.senderType === t.value}
+                      onChange={set('senderType')}
+                    />
+                    <span>{t.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
             <label htmlFor="f-name">Name
               <input id="f-name" type="text" autoComplete="name" required value={form.name} onChange={set('name')} />
             </label>

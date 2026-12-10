@@ -93,6 +93,68 @@
   resize: vertical;
 }
 
+/* "I am contacting as" choice: two pill buttons backed by real radios */
+.sender-type {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.sender-type legend {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.sender-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.contact-page .sender-options label {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.contact-page .sender-options input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.sender-options span {
+  display: block;
+  text-align: center;
+  font: 600 15px var(--font);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 12px;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.sender-options label:hover span {
+  border-color: var(--fg);
+}
+
+.sender-options input:checked + span {
+  background: var(--fg);
+  border-color: var(--fg);
+  color: white;
+}
+
+.sender-options input:focus-visible + span {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
 /* Status Notifications */
 .ok {
   background: var(--bg);

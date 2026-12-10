@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { formatDate } from './format.js'
 
+const SENDER_LABELS = { employer: 'Employer', 'job-seeker': 'Job seeker' }
+
 export default function Messages({ request }) {
   const [msgs, setMsgs] = useState(null)
   const [error, setError] = useState('')
@@ -31,7 +33,12 @@ export default function Messages({ request }) {
             <div className="cell-person top">
               <span className="avatar" aria-hidden="true">{m.name.trim().charAt(0).toUpperCase()}</span>
               <div>
-              <h3>{m.name}</h3>
+              <h3>
+                {m.name}
+                {SENDER_LABELS[m.senderType] && (
+                  <span className={`adm-badge sender-${m.senderType}`}>{SENDER_LABELS[m.senderType]}</span>
+                )}
+              </h3>
               <p className="adm-meta">{m.contact} · {formatDate(m.createdAt)}</p>
               <p className="adm-msg">{m.message}</p>
               </div>
