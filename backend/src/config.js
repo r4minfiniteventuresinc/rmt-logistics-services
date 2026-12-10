@@ -24,6 +24,8 @@ export const config = {
   // Philippines has no daylight saving, so a fixed offset is exact.
   timezone: 'Asia/Manila',
   utcOffsetHours: 8,
+  // Public website address, used for links and the logo in emails.
+  siteUrl: (process.env.SITE_URL || 'https://rmtlogisticsservices.com').replace(/\/+$/, ''),
   // Email alerts for Contact form messages (Resend). Without a key, messages are only saved.
   resendApiKey: process.env.RESEND_API_KEY || '',
   // Until a domain is verified in Resend, only onboarding@resend.dev works as the sender,

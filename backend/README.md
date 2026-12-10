@@ -54,6 +54,7 @@ To add a new feature: a model in `models/`, a route file in `routes/` (or `route
 | `CORS_ORIGIN` | Frontend address(es) allowed to call the API, comma-separated |
 | `RESEND_API_KEY` | Optional. Resend key; when set, each Contact form message is also emailed to `MAIL_TO` |
 | `MAIL_FROM` | Sender, default `RMT Website <onboarding@resend.dev>`. Use an address on a domain verified in Resend |
+| `SITE_URL` | Optional. Live website address for links and the logo in emails. Default `https://rmtlogisticsservices.com` |
 | `MAIL_TO` | Inbox(es) for Contact alerts, comma-separated. No emails are sent if this is empty |
 | `MONGODB_URI` | Atlas connection string (Atlas: Connect > Drivers) |
 | `MONGODB_DB` | Database name inside the cluster (default `rmt`) |
