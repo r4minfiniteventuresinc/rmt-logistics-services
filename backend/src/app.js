@@ -17,6 +17,8 @@ export const app = express()
 app.set('trust proxy', 1)
 app.disable('x-powered-by')
 app.use(cors({ origin: config.corsOrigins }))
+// Applications carry a resume file (base64 in JSON), so they get a bigger limit.
+app.use('/api/applications', express.json({ limit: '8mb' }))
 app.use(express.json({ limit: '50kb' }))
 
 app.get('/api/health', (_req, res) => {

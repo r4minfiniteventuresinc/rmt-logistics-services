@@ -37,7 +37,30 @@ export function useApplications(request, { status = '', limit } = {}) {
     } catch (e) { setError(e.message) }
   }
 
-  return { apps, error, load, changeStatus, remove }
+  // PDFs and pictures open in a new tab; Word files download.
+  async function openResume(app, { download = false } = {}) {
+    setError('')
+    const viewable = /\.(pdf|jpe?g|png)$/i.test(app.resumeName || '')
+    const tab = !download && viewable ? window.open('', '_blank') : null // opened now so popup blockers allow it
+    try {
+      const blob = await request(`/api/admin/applications/${app.id}/resume`, { as: 'blob' })
+      const url = URL.createObjectURL(blob)
+      if (tab) {
+        tab.location.href = url
+      } else {
+        const a = document.createElement('a')
+        a.href = url
+        a.download = app.resumeName || 'resume'
+        a.click()
+      }
+      setTimeout(() => URL.revokeObjectURL(url), 60_000)
+    } catch (e) {
+      tab?.close()
+      setError(e.message)
+    }
+  }
+
+  return { apps, error, load, changeStatus, remove, openResume }
 }
 
 export function matchesSearch(a, q) {
@@ -68,7 +91,7 @@ export function TableToolbar({ query, onQuery, status, onStatus }) {
 export default function Applications({ request, initialStatus = '', onChange }) {
   const [status, setStatus] = useState(initialStatus)
   const [query, setQuery] = useState('')
-  const { apps, error, changeStatus, remove } = useApplications(request, { status })
+  const { apps, error, changeStatus, remove, openResume } = useApplications(request, { status })
 
   const shown = useMemo(() => (apps || []).filter((a) => matchesSearch(a, query)), [apps, query])
 
@@ -87,6 +110,7 @@ export default function Applications({ request, initialStatus = '', onChange }) 
           apps={shown}
           onChangeStatus={async (a, s) => { await changeStatus(a, s); onChange?.() }}
           onDelete={async (a) => { await remove(a); onChange?.() }}
+          onResume={openResume}
           emptyText={query || status ? 'No applications match your search or filter.' : 'No applications yet.'}
         />
       )}

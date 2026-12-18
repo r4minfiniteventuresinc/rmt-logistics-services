@@ -1,5 +1,5 @@
 import { Router } from 'express'
-import { Application, APPLICATION_STATUSES } from '../../models/index.js'
+import { Application, APPLICATION_STATUSES, Resume } from '../../models/index.js'
 import { notFound, objectId, oneOf } from '../../lib/validate.js'
 
 const router = Router()
@@ -20,9 +20,26 @@ router.patch('/:id', async (req, res) => {
   res.json(doc)
 })
 
+// The resume file. ?download=1 saves it instead of opening it in the browser.
+router.get('/:id/resume', async (req, res) => {
+  const app = await Application.findById(objectId(req.params.id), 'resume')
+  const file = app?.resume && (await Resume.findById(app.resume))
+  if (!file) throw notFound('Resume not found')
+  const disposition = req.query.download ? 'attachment' : 'inline'
+  res.set({
+    'Content-Type': file.contentType,
+    'Content-Length': file.size,
+    'Content-Disposition': `${disposition}; filename="${file.filename.replace(/[^\x20-\x7e]/g, '_')}"; filename*=UTF-8''${encodeURIComponent(file.filename)}`,
+    'Cache-Control': 'private, no-store',
+    'X-Content-Type-Options': 'nosniff',
+  })
+  res.send(file.data)
+})
+
 router.delete('/:id', async (req, res) => {
   const doc = await Application.findByIdAndDelete(objectId(req.params.id))
   if (!doc) throw notFound('Application not found')
+  if (doc.resume) await Resume.deleteOne({ _id: doc.resume })
   res.status(204).end()
 })
 

@@ -26,7 +26,8 @@ export function clearSession() {
 export class AuthError extends Error {}
 
 // `body` is sent as JSON, or as-is when it is a file/Blob (image uploads).
-export async function api(path, { method = 'GET', body, token } = {}) {
+// Pass `as: 'blob'` to get a file back instead of JSON.
+export async function api(path, { method = 'GET', body, token, as } = {}) {
   const isFile = body instanceof Blob
   const res = await fetch(`${API_URL}${path}`, {
     method,
@@ -37,6 +38,7 @@ export async function api(path, { method = 'GET', body, token } = {}) {
     body: body === undefined ? undefined : isFile ? body : JSON.stringify(body),
   })
   if (res.status === 204) return null
+  if (as === 'blob' && res.ok) return res.blob()
   const data = await res.json().catch(() => ({}))
   if (res.status === 401 && token) throw new AuthError(data.error || 'Please log in again.')
   if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`)

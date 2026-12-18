@@ -12,7 +12,11 @@ const applicationSchema = new mongoose.Schema(
     name: { type: String, required: true, trim: true, maxlength: 120 },
     contact: { type: String, required: true, trim: true, maxlength: 120 },
     location: { type: String, trim: true, maxlength: 120 },
+    // Older applications have a message instead of a resume.
     message: { type: String, trim: true, maxlength: 2000 },
+    resume: { type: mongoose.Schema.Types.ObjectId, ref: 'Resume', default: null },
+    resumeName: { type: String, trim: true, maxlength: 200 },
+    resumeSize: { type: Number },
     status: { type: String, enum: APPLICATION_STATUSES, default: 'new', index: true },
   },
   { timestamps: true, toJSON: toJsonOptions() }

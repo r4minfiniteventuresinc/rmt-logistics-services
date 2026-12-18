@@ -545,6 +545,10 @@
 .row-detail dl .wide { grid-column: 1 / -1; }
 .row-detail dt { font-size: 12px; color: var(--sub); }
 .row-detail dd { margin: 2px 0 0; white-space: pre-wrap; }
+.resume-actions { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; margin-top: 4px; }
+.resume-actions .adm-btn { display: inline-flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; }
+.resume-actions .resume-name { overflow: hidden; text-overflow: ellipsis; max-width: 320px; }
+.resume-actions small { color: var(--sub); font-weight: 400; }
 
 .row-menu { position: relative; display: inline-block; }
 .row-menu-list {

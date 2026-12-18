@@ -179,6 +179,7 @@ export default function Dashboard({ request, onOpenApplications, onAddJob }) {
                 apps={shown}
                 onChangeStatus={async (app, s) => { await recent.changeStatus(app, s); afterChange() }}
                 onDelete={async (app) => { await recent.remove(app); afterChange() }}
+                onResume={recent.openResume}
                 emptyText={searching ? 'No applications match your search or filter.' : 'No applications yet. They will appear here when people apply on the Careers page.'}
               />
             )}

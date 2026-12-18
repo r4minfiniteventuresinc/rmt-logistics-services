@@ -1,18 +1,38 @@
 // Job application form, opened from a role card on the Careers page.
 // Sends POST {VITE_API_URL}/api/applications.
 import { useEffect, useRef, useState } from 'react'
-import { X } from 'lucide-react'
+import { FileText, Upload, X } from 'lucide-react'
 import { JOB_LOCATIONS, SITE } from '../data/content.js'
 import './ApplyDialog.css'
 
 const API_URL = import.meta.env?.VITE_API_URL
-const EMPTY = { name: '', contact: '', location: '', message: '' }
+const EMPTY = { name: '', contact: '', location: '' }
+const MAX_BYTES = 5 * 1024 * 1024
+const ACCEPT = '.pdf,.doc,.docx,.jpg,.jpeg,.png'
+const ALLOWED_EXT = ['pdf', 'doc', 'docx', 'jpg', 'jpeg', 'png']
+
+function formatSize(bytes) {
+  return bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`
+}
+
+// File -> base64 (without the "data:...;base64," prefix).
+function toBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(String(reader.result).split(',')[1] || '')
+    reader.onerror = () => reject(new Error('Could not read your resume file'))
+    reader.readAsDataURL(file)
+  })
+}
 
 export default function ApplyDialog({ job, onClose }) {
   const ref = useRef(null)
   const [form, setForm] = useState(EMPTY)
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
   const [error, setError] = useState('')
+  const [resume, setResume] = useState(null)
+  const [fileError, setFileError] = useState('')
+  const fileRef = useRef(null)
 
   useEffect(() => {
     const dialog = ref.current
@@ -24,15 +44,40 @@ export default function ApplyDialog({ job, onClose }) {
 
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
 
+  function pickFile(e) {
+    const file = e.target.files?.[0]
+    setFileError('')
+    if (status === 'error') { setStatus('idle'); setError('') }
+    if (!file) return setResume(null)
+    const ext = file.name.split('.').pop().toLowerCase()
+    let problem = ''
+    if (!ALLOWED_EXT.includes(ext)) problem = 'Please choose a PDF, Word (DOC/DOCX), JPG or PNG file.'
+    else if (file.size > MAX_BYTES) problem = `That file is ${formatSize(file.size)}. The limit is 5 MB.`
+    else if (file.size === 0) problem = 'That file is empty.'
+    if (problem) {
+      setFileError(problem)
+      setResume(null)
+      e.target.value = ''
+      return
+    }
+    setResume(file)
+  }
+
   async function submit(e) {
     e.preventDefault()
+    if (!resume) {
+      setFileError('Please attach your resume.')
+      fileRef.current?.focus()
+      return
+    }
     setStatus('sending')
     setError('')
     try {
+      const fileData = await toBase64(resume)
       const res = await fetch(`${API_URL}/api/applications`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, jobId: job.id }),
+        body: JSON.stringify({ ...form, jobId: job.id, resume: { name: resume.name, data: fileData } }),
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(data.error || 'Request failed')
@@ -85,10 +130,38 @@ export default function ApplyDialog({ job, onClose }) {
                 {JOB_LOCATIONS.map((l) => <option key={l}>{l}</option>)}
               </select>
             </label>
-            <label>
-              <span>Tell us about yourself <span className="opt">(optional)</span></span>
-              <textarea maxLength={2000} rows={3} value={form.message} onChange={set('message')} placeholder="Experience, license, vehicle, availability..." />
-            </label>
+            <div className="resume-field">
+              <span className="resume-label" id="resume-label">Resume</span>
+              <label className={'resume-drop' + (resume ? ' has-file' : '') + (fileError ? ' invalid' : '')}>
+                <input
+                  ref={fileRef}
+                  type="file"
+                  accept={ACCEPT}
+                  aria-labelledby="resume-label"
+                  aria-describedby="resume-hint"
+                  aria-invalid={!!fileError}
+                  onChange={pickFile}
+                />
+                {resume ? (
+                  <>
+                    <FileText size={22} aria-hidden="true" />
+                    <span className="resume-text">
+                      <strong>{resume.name}</strong>
+                      <small>{formatSize(resume.size)} · Tap to change</small>
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <Upload size={22} aria-hidden="true" />
+                    <span className="resume-text">
+                      <strong>Upload your resume</strong>
+                      <small id="resume-hint">PDF, Word, JPG or PNG · up to 5 MB</small>
+                    </span>
+                  </>
+                )}
+              </label>
+              {fileError && <p className="resume-error" role="alert">{fileError}</p>}
+            </div>
 
             {status === 'error' && (
               <p className="apply-error" role="alert">

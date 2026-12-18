@@ -1,6 +1,6 @@
 // Applications as a table. Click a row to see the applicant's message; "⋯" changes status or deletes.
 import { Fragment, useEffect, useRef, useState } from 'react'
-import { Check, Ellipsis } from 'lucide-react'
+import { Check, Download, Ellipsis, FileText } from 'lucide-react'
 import { formatDate, STATUS_LABELS, STATUSES } from './format.js'
 
 export function StatusDot({ status }) {
@@ -67,7 +67,12 @@ function RowMenu({ app, onChangeStatus, onDelete }) {
   )
 }
 
-export default function ApplicationsTable({ apps, onChangeStatus, onDelete, emptyText = 'No applications yet.' }) {
+function formatSize(bytes) {
+  if (!bytes) return ''
+  return bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`
+}
+
+export default function ApplicationsTable({ apps, onChangeStatus, onDelete, onResume, emptyText = 'No applications yet.' }) {
   const [openId, setOpenId] = useState(null)
 
   if (apps.length === 0) return <p className="adm-empty">{emptyText}</p>
@@ -120,7 +125,31 @@ export default function ApplicationsTable({ apps, onChangeStatus, onDelete, empt
                         <div><dt>Contact</dt><dd>{a.contact}</dd></div>
                         <div><dt>Applied</dt><dd>{formatDate(a.createdAt)}</dd></div>
                         <div><dt>Preferred location</dt><dd>{a.location || 'No preference'}</dd></div>
-                        <div className="wide"><dt>Message</dt><dd>{a.message || <span className="muted">No message</span>}</dd></div>
+                        <div className="wide">
+                          <dt>Resume</dt>
+                          <dd>
+                            {a.resume ? (
+                              <span className="resume-actions">
+                                <button className="adm-btn" onClick={(e) => { e.stopPropagation(); onResume?.(a) }}>
+                                  <FileText size={15} aria-hidden="true" />
+                                  <span className="resume-name">{a.resumeName}</span>
+                                  {a.resumeSize ? <small>{formatSize(a.resumeSize)}</small> : null}
+                                </button>
+                                <button
+                                  className="adm-icon-btn sm"
+                                  aria-label={`Download ${a.resumeName}`}
+                                  title="Download"
+                                  onClick={(e) => { e.stopPropagation(); onResume?.(a, { download: true }) }}
+                                >
+                                  <Download size={16} aria-hidden="true" />
+                                </button>
+                              </span>
+                            ) : (
+                              <span className="muted">No resume (applied before uploads were added)</span>
+                            )}
+                          </dd>
+                        </div>
+                        {a.message && <div className="wide"><dt>Message</dt><dd>{a.message}</dd></div>}
                       </dl>
                     </td>
                   </tr>
